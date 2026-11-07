@@ -1548,6 +1548,24 @@ body.edzestar-view-open{overflow:hidden}
 .note-budget-summary{display:flex;gap:8px;flex-wrap:wrap}.note-budget-pill{background:#fff;border:1px solid #d7e2ec;border-radius:10px;padding:8px 10px;font-size:10px}.note-budget-pill b{font-size:12px;color:var(--kr-navy)}
 .note-reader-budget{margin:0 22px 18px;border:1px solid #d9e2ea;border-radius:14px;padding:12px;background:#fafbfd}.note-reader-budget.hidden{display:none}.note-reader-budget h3{margin:0 0 9px;font-size:13px}.note-reader-budget table{width:100%;border-collapse:collapse;font-size:10px}.note-reader-budget th,.note-reader-budget td{padding:7px 5px;border-bottom:1px solid #e4e9ee;text-align:left}.note-reader-budget th:nth-child(n+2),.note-reader-budget td:nth-child(n+2){text-align:right}.note-reader-budget-total{margin-top:9px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;font-size:10px}.note-reader-budget-total b{font-size:12px}
 @media(max-width:600px){.note-budget-row{grid-template-columns:minmax(0,1fr) 92px 36px}.note-budget-row .note-actual{grid-column:1/3}.note-reader-budget{margin:0 16px 16px}.notes-reader-actions{flex-wrap:wrap}}
+/* BETA7n16 · Leszokás (vape) + biztosítás megújítás */
+#vape-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 40px}
+#vape-main{max-width:760px;margin:0 auto}
+.vape-live{border-color:#9fd6c8;background:linear-gradient(180deg,#effaf6,var(--white))}.vape-live .fast-top small{color:#16a085}
+.vape-days{font-size:34px!important;line-height:1}.vape-days small{font-size:14px;font-weight:800;color:var(--muted)}.vape-hms{font-size:16px!important;font-weight:800!important;color:var(--muted)!important;margin-top:2px}
+.vape-crave{display:block;width:100%;margin:4px 0 10px;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:900;background:#e67e22;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(230,126,34,.28)}
+.fast-tl-row.vape-done .fast-tl-h{color:#1e7d3c}
+.vape-chart{height:110px}
+.vape-breath-card{max-width:440px}
+.vape-breath-intro{font-size:12.5px;line-height:1.5;color:var(--muted);margin:2px 0 8px;text-align:center}
+.vape-circle-wrap{position:relative;width:220px;height:220px;margin:6px auto}
+.vape-circle{position:absolute;inset:0;margin:auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7fd8c2,#16a085);transform:scale(.45);transition:transform 4s ease-in-out;box-shadow:0 0 40px rgba(22,160,133,.35)}
+.vape-circle.in,.vape-circle.hold{transform:scale(1)}.vape-circle.out,.vape-circle.hold2{transform:scale(.45)}
+.vape-circle-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35)}.vape-circle-txt b{font-size:17px}.vape-circle-txt span{font-size:34px;font-weight:900}
+.vape-breath-left{text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
+.vape-tip{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:13px;color:var(--text);text-align:center}
+#dash2-vape-panel{margin-bottom:10px}#dash2-vape-open{flex:0 0 auto;border:0;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:900;background:#16a085;color:#fff;cursor:pointer}
+.gk-renew{display:block;width:100%;margin-top:7px;border:1px solid var(--kr-navy);background:var(--white);color:var(--kr-navy);border-radius:9px;padding:7px;font-size:11.5px;font-weight:850;cursor:pointer}
 /* BETA7n15 · Böjt */
 #fast-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 40px}
 #fast-main{max-width:760px;margin:0 auto}
@@ -3346,6 +3364,7 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
         <button type="button" class="home-tile" data-tab="edzesnaplo">🏋️ Edzésnapló</button>
         <button type="button" class="home-tile" data-tab="vernyomas">🩺 Vérnyomás napló</button>
         <button type="button" class="home-tile" data-tab="bojt">⏳ Böjt</button>
+        <button type="button" class="home-tile" data-tab="leszokas">🚭 Leszokás</button>
         <button type="button" class="home-tile" data-tab="challenge">🎯 Challenge</button>
         <button type="button" class="home-tile" data-tab="katonai">🪖 Katonai To Do</button>
       </div>
@@ -3440,6 +3459,10 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
 
     <div id="tab-bojt" class="tab-section">
       <div id="fast-scroll"><div id="fast-main"></div></div>
+    </div>
+
+    <div id="tab-leszokas" class="tab-section">
+      <div id="vape-scroll"><div id="vape-main"></div></div>
     </div>
 
     <div id="tab-challenge" class="tab-section">
@@ -4315,6 +4338,7 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
 
           <section id="dash2-bp-panel" class="dash2-panel hidden"></section>
           <section id="dash2-fast-panel" class="dash2-panel hidden"></section>
+          <section id="dash2-vape-panel" class="dash2-panel hidden"></section>
           <div id="dash2-hero-grid">
             <section id="dash2-state-card" class="dash2-panel">
               <div class="dash2-panel-title">Mai állapot</div>
@@ -4366,8 +4390,8 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
             </section>
 
             <section id="dash2-update-info" class="dash2-panel">
-              <div class="dash2-title-row"><div class="dash2-panel-title">ℹ️ Aktuális frissítés</div><span style="font-size:11px;font-weight:800;opacity:.7">BETA7n15</span></div>
-              <div style="margin-top:9px;font-size:13px;line-height:1.5"><b>⏳ Böjt</b> időzítő szakaszokkal és naplóval; vérnyomásnál <b>reggel–este protokoll</b>. <b>🩺 Vérnyomás napló</b> az Egészség / Fitnesz alatt: napi, 12/24 órás vagy többnapos mérési időszak, grafikon, PDF. <b>Autók:</b> új áttekintő, külön ⛽ Tankolás és 🔧 Szerelés felvitel (azonnal ment, utólag javítható), havi napló. Jegyzet olvasómód: a szöveg, a teendők és a hosszú költségvetés együtt görgethető. <b>Telefonon</b> a nyomtatás gombok valódi PDF-et készítenek (Megosztás → Nyomtatás / Mentés a Fájlokba). Egységes nyomtatás/PDF minden modulban, a <b>jegyzet nyomtatása</b> már működik. A jegyzet <b>költségtervezőjébe</b> tetszőleges számú tétel felvehető.</div>
+              <div class="dash2-title-row"><div class="dash2-panel-title">ℹ️ Aktuális frissítés</div><span style="font-size:11px;font-weight:800;opacity:.7">BETA7n16</span></div>
+              <div style="margin-top:9px;font-size:13px;line-height:1.5"><b>🚭 Leszokás</b> (vape) számláló mérföldkövekkel és légzőgyakorlattal; autóknál javítva a lejárt biztosítás kijelzése. <b>⏳ Böjt</b> időzítő szakaszokkal és naplóval; vérnyomásnál <b>reggel–este protokoll</b>. <b>🩺 Vérnyomás napló</b> az Egészség / Fitnesz alatt: napi, 12/24 órás vagy többnapos mérési időszak, grafikon, PDF. <b>Autók:</b> új áttekintő, külön ⛽ Tankolás és 🔧 Szerelés felvitel (azonnal ment, utólag javítható), havi napló. Jegyzet olvasómód: a szöveg, a teendők és a hosszú költségvetés együtt görgethető. <b>Telefonon</b> a nyomtatás gombok valódi PDF-et készítenek (Megosztás → Nyomtatás / Mentés a Fájlokba). Egységes nyomtatás/PDF minden modulban, a <b>jegyzet nyomtatása</b> már működik. A jegyzet <b>költségtervezőjébe</b> tetszőleges számú tétel felvehető.</div>
             </section>
 
             <section id="dash2-status-zone">
@@ -4700,6 +4724,21 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
       <button type="button" class="btn btn-ghost" data-bp-new-close>Mégse</button>
       <button type="button" id="bp-new-start" class="btn btn-primary">▶ Indítás</button>
     </div>
+  </div>
+</div>
+
+<!-- BETA7n16 · Sóvárgás: légzőgyakorlat -->
+<div id="vape-breath" class="gk-sheet hidden" aria-hidden="true">
+  <div class="gk-sheet-backdrop"></div>
+  <div class="gk-sheet-card vape-breath-card">
+    <div class="gk-sheet-head"><h3>🌬️ Doboz-légzés</h3><button type="button" class="gk-sheet-x" id="vape-breath-x" aria-label="Bezárás">✕</button></div>
+    <div class="gk-sheet-body">
+      <p class="vape-breath-intro">A sóvárgás általában néhány perc alatt elmúlik. Kövesd a kört: 4 mp be, 4 mp benntartás, 4 mp ki, 4 mp kinttartás.</p>
+      <div class="vape-circle-wrap"><div id="vape-circle" class="vape-circle"></div><div class="vape-circle-txt"><b id="vape-breath-lbl">Belégzés</b><span id="vape-breath-cnt">4</span></div></div>
+      <div id="vape-breath-left" class="vape-breath-left"></div>
+      <div id="vape-tip" class="vape-tip"></div>
+    </div>
+    <div class="gk-sheet-actions"><button type="button" class="btn btn-primary" id="vape-breath-done">Elmúlt, köszi 💪</button></div>
   </div>
 </div>
 
@@ -6592,7 +6631,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     shopping: 'Kosár', gk: 'Autók', rk: 'RK lap', kisokos: 'Kisokos', receptek: 'Receptek', persely: 'Persely', tervezo: 'Napi tervező',
     utravalo: 'Útravaló', sztoikus: 'Napi sztoikus', ige: 'Napi ige', zen: 'Napi Zen', ady: 'Napi Ady',
     egeszseg: 'Egészség / Fitnesz', etrend: 'Heti étrend', edzesterv: 'Edzésterv', edzestar: 'Edzéstár', edzesnaplo: 'Edzésnapló', challenge: 'Challenge', katonai: 'Katonai To Do',
-    dashboard: 'Ma', search: 'Keresés', vernyomas: 'Vérnyomás napló', bojt: 'Böjt',
+    dashboard: 'Ma', search: 'Keresés', vernyomas: 'Vérnyomás napló', bojt: 'Böjt', leszokas: 'Leszokás',
     alosztaly: 'Alosztályos', legenyseg: 'Legénység', alosztalypenz: 'Alosztálypénz',
     szemelyes: 'Személyes', projekttervezo: 'Projekttervező', idoblokk: 'Időblokkoló', evescelok: 'Éves célok', 'havi-osszesito': 'Havi PMS összesítő', kakeibo: 'Kakeibo', 'brutto-netto': 'Bruttó–nettó kalkulátor', fin: 'Havi pénzügyek', deepwork: 'Deep Work', iskola: 'Iskola'
   };
@@ -6637,6 +6676,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (name === 'dashboard') renderDashboard();
     if (name === 'vernyomas') bpRender();
     if (name === 'bojt') fastRender();
+    if (name === 'leszokas') vapeRender();
   }
 
 
@@ -10382,17 +10422,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return { text: fmtNum(remaining) + ' km van hátra az olajcseréig', level: 'ok' };
   }
 
+  /* BETA7n16 · Biztosítás: lejárat után NEM ugrik azonnal a következő évre.
+     Ha a megadott dátum még jövőbeli, az számít. Ha elmúlt: az idei évforduló; ha az is elmúlt,
+     90 napig "lejárt X napja" látszik (amíg a Megújítva gombbal nem frissíted), utána a következő év. */
+  function gkInsEffective(target, today) {
+    if (target >= today) return target;
+    var t = new Date(today.getFullYear(), target.getMonth(), target.getDate());
+    if (t < today && (today - t) > 90 * 86400000) t = new Date(today.getFullYear() + 1, target.getMonth(), target.getDate());
+    return t;
+  }
   function dateStatus(dateStr, opts) {
     if (!dateStr) return { text: 'Nincs megadva', level: 'ok' };
     var target = new Date(dateStr + 'T00:00:00');
     if (isNaN(target.getTime())) return { text: 'Ervenytelen datum', level: 'ok' };
     var today = new Date(); today.setHours(0, 0, 0, 0);
 
-    if (opts && opts.recurring) {
-      var t = new Date(today.getFullYear(), target.getMonth(), target.getDate());
-      if (t < today) t = new Date(today.getFullYear() + 1, target.getMonth(), target.getDate());
-      target = t;
-    }
+    if (opts && opts.recurring) target = gkInsEffective(target, today);
 
     var diffDays = Math.round((target - today) / 86400000);
     if (diffDays < 0) return { text: 'Lejárt! ' + Math.abs(diffDays) + ' napja', level: 'overdue' };
@@ -10823,6 +10868,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       +tile('Idei költés',fmtNum(fuelY+servY)+' Ft','⛽ '+fmtNum(fuelY)+' · 🔧 '+fmtNum(servY))
       +tile('Műszaki',document.getElementById('gk-f-muszaki').value||'—',mus.text,mus.level)
       +tile('Biztosítás',document.getElementById('gk-f-biztositas').value||'—',bzt.text,bzt.level);
+    if(bzt.level!=='ok'&&document.getElementById('gk-f-biztositas').value){
+      var tiles=box.querySelectorAll('.gk-ov-tile'), bt=tiles[tiles.length-1], rb=document.createElement('button');
+      rb.type='button'; rb.className='gk-renew'; rb.textContent='✓ Megújítva (+1 év)';
+      rb.addEventListener('click',function(){
+        var inp=document.getElementById('gk-f-biztositas'), today=new Date(); today.setHours(0,0,0,0);
+        var eff=gkInsEffective(new Date(inp.value+'T00:00:00'),today), nd=new Date(eff.getFullYear()+1,eff.getMonth(),eff.getDate());
+        inp.value=nd.getFullYear()+'-'+pad2(nd.getMonth()+1)+'-'+pad2(nd.getDate());
+        updateOilStatusDisplay(); gkPersistEntries();
+      });
+      bt.appendChild(rb);
+    }
   }
   function gkRenderLog(){
     var wrap=document.getElementById('gk-log'); if(!wrap)return;
@@ -10872,6 +10928,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var km=gkCurrentKm(); if(km>(parseInt(v.km,10)||0)) v.km=km;
     var oilKm=parseInt(document.getElementById('gk-f-oil-km').value,10); if(!isNaN(oilKm)) v.oilKm=oilKm;
     var mus=document.getElementById('gk-f-muszaki').value; if(mus) v.muszaki=mus;
+    var bzv=document.getElementById('gk-f-biztositas').value; if(bzv) v.biztositas=bzv;
     v.updatedAt=new Date().toISOString();
     saveVehicles(); renderVehicleList(); try{renderDashboard();}catch(e){}
   }
@@ -10939,7 +10996,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         gkCloseSheet(); gkRefreshAll(); gkPersistEntries();
       };
       var prev=gkMaxFuelKm(gkSheetEditId,date);
-      if(prev&&km<prev){showConfirm('A megadott km ('+fmtNum(km)+') kisebb, mint egy korábbi tankolásnál ('+fmtNum(prev)+'). Biztosan így mented?',doSave);return;}
+      if(prev&&km<prev){showConfirm('A megadott km ('+fmtNum(km)+') kisebb, mint egy korábbi tankolásnál ('+fmtNum(prev)+'). Biztosan így mented?',doSave,{confirmLabel:'Mentés'});return;}
       doSave();
     }else{
       var desc=document.getElementById('gk-e-desc').value.trim(), amt=parseInt(document.getElementById('gk-e-cost-amount').value,10)||0;
@@ -13157,10 +13214,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if(!dateStr)return null;
     var d=new Date(dateStr+'T00:00:00'); if(isNaN(d.getTime()))return null;
     var today=new Date();today.setHours(0,0,0,0);
-    if(recurring){
-      d=new Date(today.getFullYear(),d.getMonth(),d.getDate());
-      if(d<today)d=new Date(today.getFullYear()+1,d.getMonth(),d.getDate());
-    }
+    if(recurring) d=gkInsEffective(d,today);
     return Math.round((d-today)/86400000);
   }
   function gkDaysLabel(n){
@@ -13424,6 +13478,7 @@ function renderDashboard() {
     applyDashboardTheme();
     try { bpRenderDash(); } catch (e) {}
     try { fastRenderDash(); } catch (e) {}
+    try { vapeRenderDash(); } catch (e) {}
     renderDashQuickActions();
     var now = new Date();
     document.getElementById('dash-greeting').textContent = greetingForHour(now.getHours()) + ', ' + userName + '! 👋';
@@ -15660,7 +15715,7 @@ function renderDashboard() {
     var ce = box.querySelector('[data-bp-cancel-edit]'); if (ce) ce.addEventListener('click', function () { bpEditId = null; bpRender(); });
     box.querySelectorAll('[data-bp-edit]').forEach(function (r) { r.addEventListener('click', function (e) { if (e.target.closest('[data-bp-del]')) return; bpEditId = r.getAttribute('data-bp-edit'); bpRender(); var f = document.querySelector('.bp-form'); if (f) f.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); });
     box.querySelectorAll('[data-bp-del]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var id = b.getAttribute('data-bp-del'); showConfirm('Biztosan törlöd ezt a mérést?', function () { var s = bpActive(); if (!s) return; s.readings = (s.readings || []).filter(function (r) { return r.id !== id; }); if (bpEditId === id) bpEditId = null; saveBp(); bpRender(); bpRenderDash(); }); }); });
-    var cl = box.querySelector('[data-bp-close]'); if (cl) cl.addEventListener('click', function () { var s = bpActive(); if (!s) return; showConfirm('Lezárod a mérési időszakot? Utána új mérést már nem lehet hozzáadni, de az adatok, a grafikon és a PDF megmaradnak.', function () { s.status = 'closed'; s.closedAt = new Date().toISOString(); bpEditId = null; bpViewId = s.id; saveBp(); bpRender(); bpRenderDash(); }); });
+    var cl = box.querySelector('[data-bp-close]'); if (cl) cl.addEventListener('click', function () { var s = bpActive(); if (!s) return; showConfirm('Lezárod a mérési időszakot? Utána új mérést már nem lehet hozzáadni, de az adatok, a grafikon és a PDF megmaradnak.', function () { s.status = 'closed'; s.closedAt = new Date().toISOString(); bpEditId = null; bpViewId = s.id; saveBp(); bpRender(); bpRenderDash(); }, { confirmLabel: 'Lezárás' }); });
     var pd = box.querySelector('[data-bp-pdf]'); if (pd) pd.addEventListener('click', function () { bpPdf(bpView()); });
     var ds = box.querySelector('[data-bp-delsession]'); if (ds) ds.addEventListener('click', function () { var s = bpView(); if (!s) return; showConfirm('Biztosan törlöd ezt a mérési időszakot az összes méréssel?', function () { bpSessions = bpSessions.filter(function (x) { return x.id !== s.id; }); bpViewId = null; saveBp(); bpRender(); bpRenderDash(); }); });
     box.querySelectorAll('[data-bp-view]').forEach(function (b) { b.addEventListener('click', function () { bpViewId = b.getAttribute('data-bp-view'); bpEditId = null; bpRender(); var sc = document.getElementById('bp-scroll'); if (sc) sc.scrollTop = 0; }); });
@@ -15875,11 +15930,11 @@ function renderDashboard() {
     });
     var stp = box.querySelector('[data-fast-stop]'); if (stp) stp.addEventListener('click', function () {
       var a = fastData.active; if (!a) return; var d = new Date() - bpParse(a.start);
-      showConfirm('Befejezed a böjtöt? Időtartam: ' + fastDur(d) + '.', function () { fastData.history.push({ id: uid('fa'), start: a.start, end: bpLocalStr(new Date()), target: a.target || 0 }); fastData.active = null; saveFast(); fastRender(); fastRenderDash(); });
+      showConfirm('Befejezed a böjtöt? Időtartam: ' + fastDur(d) + '.', function () { fastData.history.push({ id: uid('fa'), start: a.start, end: bpLocalStr(new Date()), target: a.target || 0 }); fastData.active = null; saveFast(); fastRender(); fastRenderDash(); }, { confirmLabel: 'Befejezem' });
     });
     var es = box.querySelector('[data-fast-editstart]'); if (es) es.addEventListener('click', function () { fastEditStart = !fastEditStart; fastRender(); });
     var esv = box.querySelector('[data-fast-editsave]'); if (esv) esv.addEventListener('click', function () { var v = document.getElementById('fast-edit-time').value, d = bpParse(v); if (!d || d > new Date()) { alert('Adj meg egy múltbeli időpontot.'); return; } fastData.active.start = v; fastEditStart = false; saveFast(); fastRender(); fastRenderDash(); });
-    var cn = box.querySelector('[data-fast-cancel]'); if (cn) cn.addEventListener('click', function () { showConfirm('Elveted a böjtöt? Nem kerül be a naplóba.', function () { fastData.active = null; fastEditStart = false; saveFast(); fastRender(); fastRenderDash(); }); });
+    var cn = box.querySelector('[data-fast-cancel]'); if (cn) cn.addEventListener('click', function () { showConfirm('Elveted a böjtöt? Nem kerül be a naplóba.', function () { fastData.active = null; fastEditStart = false; saveFast(); fastRender(); fastRenderDash(); }, { confirmLabel: 'Elvetés' }); });
     box.querySelectorAll('[data-fast-del]').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-fast-del'); showConfirm('Törlöd ezt a böjtöt a naplóból?', function () { fastData.history = fastData.history.filter(function (x) { return x.id !== id; }); saveFast(); fastRender(); }); }); });
   }
   function fastStartTick() {
@@ -15907,11 +15962,156 @@ function renderDashboard() {
   setInterval(function () { try { if (fastData.active && document.body.classList.contains('dashboard-active')) fastRenderDash(); } catch (e) {} }, 30000);
 
 
+  // ============ LESZOKÁS (VAPE / E-CIGI) – BETA7n16 ============
+  var VAPE_KEY = 'kr_leszokas_v1';
+  var vapeData = { start: null, attempts: [], cravings: [] };
+  try { var rv = localStorage.getItem(VAPE_KEY); if (rv) { var pv = JSON.parse(rv); if (pv && typeof pv === 'object') vapeData = { start: pv.start || null, attempts: Array.isArray(pv.attempts) ? pv.attempts : [], cravings: Array.isArray(pv.cravings) ? pv.cravings : [] }; } } catch (e) {}
+  function saveVape() { try { localStorage.setItem(VAPE_KEY, JSON.stringify(vapeData)); markDataChanged(); } catch (e) {} }
+  /* Mérföldkövek – a vape-ben nincs szén-monoxid és kátrány, ezért a nikotin kiürülésére és a légutak regenerálódására épül.
+     Források: WHO; NHS Wales; BBC Science Focus (2025); Nature 2020 (légúti hám megújulása dohányzás után). */
+  var VAPE_MS = [
+    [1 / 3, '❤️', '20 perc', 'A nikotin érszűkítő hatása múlik: a pulzus és a vérnyomás csökkenni kezd.'],
+    [12, '📉', '12 óra', 'A vér nikotinszintje jelentősen lecsökkent. Megjelenhet az első sóvárgás – ez normális.'],
+    [24, '🌬️', '1 nap', 'A légutak elkezdik kitisztítani a lerakódott aeroszolt és nyákot. Indulnak az elvonási tünetek: ingerlékenység, nyugtalanság.'],
+    [48, '👃', '2 nap', 'A nikotin nagy része kiürült. Az ízlelés és a szaglás javulni kezd.'],
+    [72, '🫁', '3 nap', 'A nikotin teljesen kiürült. Az elvonási tünetek ekkor a legerősebbek, innen enyhülnek. Könnyebb lehet a légzés, a mellkasi szorítás enyhül.'],
+    [168, '😴', '1 hét', 'A legnehezebb szakasz mögötted van. Az alvás és a hangulat rendeződni kezd, a sóvárgás ritkul.'],
+    [336, '🩸', '2 hét', 'A keringés javul, több oxigén jut a szövetekhez. A torok- és légúti irritáció enyhül.'],
+    [720, '🧠', '1 hónap', 'Az elvonási tünetek többnyire elmúltak, a nikotinreceptorok visszarendeződnek. A köhögés, a zihálás ritkul.'],
+    [2160, '🏃', '3 hónap', 'Javul a tüdőfunkció és a terhelhetőség. A légutak csillószőrös tisztító rendszere (nyák-eltávolítás) egyre jobban működik.'],
+    [4380, '🛡️', '6 hónap', 'A légúti gyulladás csökken, a légutak jobban védekeznek a fertőzések ellen. Kevesebb a köhögés és a nehézlégzés.'],
+    [8760, '🫀', '1 év', 'A tüdőkapacitás és a fertőzésekkel szembeni ellenállás jelentősen jobb. A szív- és érrendszeri terhelés tartósan csökken.'],
+    [43800, '🌱', '5 év', 'A légúti hám nagyrészt megújul: dohányosoknál kimutatták, hogy leszokás után egészséges, ép sejtek veszik át a légutak felszínét. Hosszú távú vape-adat még kevés, de a kockázat várhatóan tovább csökken.']
+  ];
+  var VAPE_TIPS = ['Igyál meg egy pohár vizet lassan.', 'Sétálj egyet, vagy csinálj 10 guggolást.', 'A sóvárgás 3–5 perc alatt elmúlik – csak ezt kell kivárni.', 'Rágj valamit: rágó, sárgarépa, napraforgó.', 'Gondolj arra, miért kezdted el – és mennyit haladtál már.', 'Mosd meg az arcod hideg vízzel.'];
+  var vapeTick = null, vapeBreathTimer = null, vapeEditStart = false;
+  function vapeMs() { return vapeData.start ? Math.max(0, new Date() - bpParse(vapeData.start)) : 0; }
+  function vapeDurLong(ms) {
+    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    return { d: d, hms: pad2(h) + ':' + pad2(m) + ':' + pad2(s), short: (d ? d + ' nap ' : '') + h + ' ó ' + pad2(m) + ' p' };
+  }
+  function vapeRelH(h) {
+    if (h < 1) return Math.max(1, Math.round(h * 60)) + ' perc';
+    if (h < 48) return Math.floor(h) + ' ó ' + pad2(Math.round((h % 1) * 60) % 60) + ' p';
+    var d = Math.floor(h / 24); return d + ' nap' + (d < 14 && Math.round(h % 24) ? ' ' + Math.round(h % 24) + ' ó' : '');
+  }
+  function vapeNextIdx(hrs) { for (var i = 0; i < VAPE_MS.length; i++) if (hrs < VAPE_MS[i][0]) return i; return -1; }
+  function vapeBars(h) {
+    function lg(x, a, b) { return fastClamp((Math.log(Math.max(x, a)) - Math.log(a)) / (Math.log(b) - Math.log(a)) * 100); }
+    var wd = h < 72 ? fastClamp(h / 72 * 100) : fastClamp(100 - (h - 72) / (720 - 72) * 100);
+    return [
+      ['Nikotin kiürülés', fastClamp(h / 72 * 100), h < 12 ? 'folyamatban' : h < 72 ? 'nagyrészt kiürült' : 'teljesen kiürült', '#2c6fb7', false, false],
+      ['Elvonási tünetek', wd, h < 24 ? 'indulnak' : h < 72 ? 'erősödnek' : h < 168 ? 'enyhülnek' : h < 720 ? 'gyengék' : 'elmúltak', '#e67e22', false, true],
+      ['Szív és keringés', lg(h, 1 / 3, 8760), h < 72 ? 'pulzus, vérnyomás javul' : h < 2160 ? 'keringés javul' : 'tartósan jobb', '#c0392b', false, false],
+      ['Tüdő és légutak', lg(h, 24, 43800), h < 72 ? 'tisztulás indul' : h < 2160 ? 'irritáció enyhül' : h < 8760 ? 'regenerálódik' : 'megújul', '#16a085', true, false]
+    ];
+  }
+  function vapeRender() {
+    var box = document.getElementById('vape-main'); if (!box) return;
+    var h = '';
+    if (!vapeData.start) {
+      h += '<section class="bp-card fast-start"><div class="fast-start-ic">🚭</div><h3>Leszokás indítása</h3><p>Az utolsó vape / e-cigi után indítsd. A számláló akkor is fut, ha bezárod a programot.</p>';
+      h += '<label for="vape-start-time">Utolsó vape ideje</label><input type="datetime-local" id="vape-start-time" value="' + bpLocalStr(new Date()) + '">';
+      h += '<button type="button" class="btn btn-primary fast-go" data-vape-start>▶ Leszokás indítása</button></section>';
+    } else {
+      var ms = vapeMs(), hrs = ms / 3600000, D = vapeDurLong(ms), ni = vapeNextIdx(hrs), prevH = ni > 0 ? VAPE_MS[ni - 1][0] : 0, nx = ni >= 0 ? VAPE_MS[ni] : null;
+      var pct = nx ? (hrs - prevH) / (nx[0] - prevH) : 1;
+      h += '<section class="bp-card fast-live vape-live"><div class="fast-top"><small>● FÜSTMENTES</small><span>kezdés: ' + escapeHtml(fastWhen(bpParse(vapeData.start))) + '</span></div>';
+      h += '<div class="fast-ringwrap">' + fastRingSvg(pct, '#16a085') + '<div class="fast-ringtxt"><span>Vape nélkül</span><b class="vape-days">' + D.d + ' <small>nap</small></b><b id="vape-hms" class="vape-hms">' + D.hms + '</b></div></div>';
+      h += '<div class="fast-goal">' + (nx ? 'Következő: <b>' + nx[1] + ' ' + escapeHtml(nx[2]) + '</b> · ' + escapeHtml(vapeRelH(nx[0] - hrs)) + ' múlva' : '🏆 Minden mérföldkő teljesítve!') + '</div>';
+      h += '<button type="button" class="vape-crave" data-vape-crave>🌬️ Sóvárgok – segíts!</button>';
+      h += '<div class="fast-actions"><button type="button" class="btn btn-ghost btn-sm" data-vape-editstart>Kezdés módosítása</button><button type="button" class="btn btn-ghost btn-sm bp-del" data-vape-relapse>Visszaestem</button></div>';
+      if (vapeEditStart) h += '<div class="fast-editstart"><input type="datetime-local" id="vape-edit-time" value="' + escapeHtml(vapeData.start) + '"><button type="button" class="btn btn-primary btn-sm" data-vape-editsave>Mentés</button></div>';
+      h += '</section>';
+      var cur = ni < 0 ? VAPE_MS[VAPE_MS.length - 1] : (ni > 0 ? VAPE_MS[ni - 1] : null);
+      h += '<section class="bp-card"><div class="bp-sec-title">Mi történik most a testben?</div>';
+      if (cur) h += '<div class="fast-phase"><div class="fast-phase-ic">' + cur[1] + '</div><div><b>' + escapeHtml(cur[2]) + ' után</b><p>' + escapeHtml(cur[3]) + '</p></div></div>';
+      else h += '<div class="fast-phase"><div class="fast-phase-ic">⏱️</div><div><b>Az első percek</b><p>A nikotin hatása kezd múlni. Az első mérföldkő 20 percnél jön.</p></div></div>';
+      h += '<div class="fast-ind">' + vapeBars(hrs).map(function (x) { return '<div class="fast-ind-row"><span class="fast-ind-l">' + x[0] + (x[4] ? ' <i>becslés</i>' : '') + '</span><span class="fast-bar' + (x[4] ? ' est' : '') + '"><i style="width:' + x[1].toFixed(0) + '%;background:' + x[3] + '"></i></span><span class="fast-ind-v">' + x[2] + '</span></div>'; }).join('') + '</div></section>';
+      h += '<section class="bp-card"><div class="bp-sec-title">Mérföldkövek</div><div class="fast-tl">' + VAPE_MS.map(function (m, i) { var done = hrs >= m[0], isNext = i === ni; return '<div class="fast-tl-row ' + (done ? 'past vape-done' : isNext ? 'now' : '') + '"><span class="fast-tl-h">' + (done ? '✅' : escapeHtml(m[2])) + '</span><span class="fast-tl-ic">' + m[1] + '</span><span class="fast-tl-t"><b>' + escapeHtml(m[2]) + '</b>' + (isNext ? '<em>' + escapeHtml(vapeRelH(m[0] - hrs)) + ' múlva</em>' : '') + '<small>' + escapeHtml(m[3]) + '</small></span></div>'; }).join('') + '</div></section>';
+    }
+    h += vapeCraveStatsHtml() + vapeHistoryHtml();
+    h += '<div class="bp-note">A vape-ben nincs szén-monoxid és kátrány, ezért a mérföldkövek a nikotin kiürülésére és a légutak regenerálódására épülnek. A hosszú távú vape-adatok még korlátozottak, a tüdő/légút sáv becslés. Források: WHO, NHS Wales, BBC Science Focus (2025), Nature 2020.</div>';
+    box.innerHTML = h;
+    vapeWire(box); vapeStartTick();
+  }
+  function vapeCraveStatsHtml() {
+    var cr = vapeData.cravings; if (!cr.length) return '';
+    var today = bpLocalStr(new Date()).slice(0, 10), days = [], mx = 1;
+    for (var i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); var k = bpLocalStr(d).slice(0, 10), n = cr.filter(function (c) { return String(c).slice(0, 10) === k; }).length; mx = Math.max(mx, n); days.push([d, n]); }
+    var tn = cr.filter(function (c) { return String(c).slice(0, 10) === today; }).length, w = days.slice(7).reduce(function (a, x) { return a + x[1]; }, 0), pw = days.slice(0, 7).reduce(function (a, x) { return a + x[1]; }, 0);
+    var h = '<section class="bp-card"><div class="bp-sec-title">Sóvárgás napló</div><div class="bp-tiles fast-stats"><div class="bp-tile"><small>Ma</small><b>' + tn + '</b></div><div class="bp-tile"><small>Elmúlt 7 nap</small><b>' + w + '</b><span>' + (pw ? (w <= pw ? '↓ ' : '↑ ') + 'előtte: ' + pw : '') + '</span></div><div class="bp-tile"><small>Összesen</small><b>' + cr.length + '</b></div><div class="bp-tile"><small>Legyőzve</small><b>' + cr.length + ' ✓</b></div></div>';
+    h += '<div class="fast-chart vape-chart">' + days.map(function (x) { return '<div class="fast-col"><span class="fast-col-v">' + (x[1] || '') + '</span><span class="fast-col-bar"><i style="height:' + (x[1] / mx * 100).toFixed(0) + '%;background:#e67e22"></i></span><span class="fast-col-d">' + x[0].getDate() + '</span></div>'; }).join('') + '</div><div class="fast-chart-leg">Sóvárgások naponta – az elmúlt 14 nap</div></section>';
+    return h;
+  }
+  function vapeHistoryHtml() {
+    var at = vapeData.attempts.slice().sort(function (a, b) { return String(b.start).localeCompare(String(a.start)); });
+    var curMs = vapeMs(), best = curMs;
+    at.forEach(function (a) { best = Math.max(best, bpParse(a.end) - bpParse(a.start)); });
+    if (!at.length && !vapeData.start) return '';
+    var h = '<section class="bp-card"><div class="bp-sec-title">Rekord és korábbi próbálkozások</div><div class="bp-tiles fast-stats"><div class="bp-tile main"><small>Leghosszabb füstmentes szakasz</small><b>' + escapeHtml(vapeDurLong(best).short) + '</b>' + (vapeData.start && best === curMs && at.length ? '<span style="color:#1e7d3c">🏆 a mostani a rekord!</span>' : '') + '</div></div>';
+    at.forEach(function (a) { var s = bpParse(a.start), e = bpParse(a.end); h += '<div class="bp-row fast-hrow"><span class="bp-dot" style="background:#e67e22"></span><span class="fast-h-main"><b>' + escapeHtml(vapeDurLong(e - s).short) + '</b><small>' + escapeHtml(bpFmtDay(s) + ' → ' + bpFmtDay(e)) + '</small></span><button type="button" class="bp-x" data-vape-delatt="' + a.id + '" aria-label="Törlés">×</button></div>'; });
+    return h + '</section>';
+  }
+  function vapeWire(box) {
+    var go = box.querySelector('[data-vape-start]'); if (go) go.addEventListener('click', function () { var t = document.getElementById('vape-start-time').value || bpLocalStr(new Date()), d = bpParse(t); if (!d || d > new Date(Date.now() + 60000)) { alert('A kezdés nem lehet a jövőben.'); return; } vapeData.start = t; saveVape(); vapeRender(); vapeRenderDash(); });
+    var cr = box.querySelector('[data-vape-crave]'); if (cr) cr.addEventListener('click', vapeOpenBreath);
+    var es = box.querySelector('[data-vape-editstart]'); if (es) es.addEventListener('click', function () { vapeEditStart = !vapeEditStart; vapeRender(); });
+    var esv = box.querySelector('[data-vape-editsave]'); if (esv) esv.addEventListener('click', function () { var v = document.getElementById('vape-edit-time').value, d = bpParse(v); if (!d || d > new Date()) { alert('Adj meg egy múltbeli időpontot.'); return; } vapeData.start = v; vapeEditStart = false; saveVape(); vapeRender(); vapeRenderDash(); });
+    var rl = box.querySelector('[data-vape-relapse]'); if (rl) rl.addEventListener('click', function () {
+      showConfirm('Visszaestél? A számláló nullázódik és most újraindul. A mostani szakasz (' + vapeDurLong(vapeMs()).short + ') bekerül a korábbi próbálkozások közé. Nem baj – a legtöbben több próbálkozásból szoknak le.', function () {
+        vapeData.attempts.push({ id: uid('va'), start: vapeData.start, end: bpLocalStr(new Date()) }); vapeData.start = bpLocalStr(new Date()); vapeEditStart = false; saveVape(); vapeRender(); vapeRenderDash();
+      }, { confirmLabel: 'Igen, újrakezdem' });
+    });
+    box.querySelectorAll('[data-vape-delatt]').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-vape-delatt'); showConfirm('Törlöd ezt a próbálkozást?', function () { vapeData.attempts = vapeData.attempts.filter(function (x) { return x.id !== id; }); saveVape(); vapeRender(); }); }); });
+  }
+  function vapeStartTick() {
+    if (vapeTick) return;
+    vapeTick = setInterval(function () {
+      if (!vapeData.start) { clearInterval(vapeTick); vapeTick = null; return; }
+      var t = document.getElementById('tab-leszokas'); if (!t || !t.classList.contains('active')) return;
+      var el = document.getElementById('vape-hms'); if (el) el.textContent = vapeDurLong(vapeMs()).hms;
+      if (new Date().getSeconds() === 0 && !vapeEditStart) { var sc = document.getElementById('vape-scroll'), y = sc ? sc.scrollTop : 0; vapeRender(); if (sc) sc.scrollTop = y; }
+    }, 1000);
+  }
+  /* Légzőgyakorlat: 4-4-4-4 "doboz" légzés, 3 perc. */
+  function vapeOpenBreath() {
+    vapeData.cravings.push(bpLocalStr(new Date())); saveVape();
+    var sh = document.getElementById('vape-breath'); sh.classList.remove('hidden'); sh.setAttribute('aria-hidden', 'false');
+    document.getElementById('vape-tip').textContent = '💡 ' + VAPE_TIPS[Math.floor(Math.random() * VAPE_TIPS.length)];
+    var total = 180, step = 0, phases = [['Belégzés', 'in'], ['Tartsd bent', 'hold'], ['Kilégzés', 'out'], ['Tartsd kint', 'hold2']];
+    var circle = document.getElementById('vape-circle'), lbl = document.getElementById('vape-breath-lbl'), cnt = document.getElementById('vape-breath-cnt'), left = document.getElementById('vape-breath-left');
+    function tick() {
+      var ph = phases[Math.floor(step / 4) % 4], sec = 4 - (step % 4);
+      lbl.textContent = ph[0]; cnt.textContent = sec; circle.className = 'vape-circle ' + ph[1];
+      left.textContent = 'Hátra: ' + Math.floor((total - step) / 60) + ':' + pad2((total - step) % 60);
+      if (step >= total) { vapeCloseBreath(true); return; }
+      step++;
+    }
+    clearInterval(vapeBreathTimer); tick(); vapeBreathTimer = setInterval(tick, 1000);
+  }
+  function vapeCloseBreath(done) {
+    clearInterval(vapeBreathTimer); vapeBreathTimer = null;
+    var sh = document.getElementById('vape-breath'); sh.classList.add('hidden'); sh.setAttribute('aria-hidden', 'true');
+    if (done) setTimeout(function () { alert('Ügyes vagy! 💪 A sóvárgás nagy része ennyi idő alatt elmúlik.'); }, 50);
+    vapeRender();
+  }
+  function vapeRenderDash() {
+    var p = document.getElementById('dash2-vape-panel'); if (!p) return;
+    if (!vapeData.start) { p.classList.add('hidden'); p.innerHTML = ''; return; }
+    var ms = vapeMs(), hrs = ms / 3600000, D = vapeDurLong(ms), ni = vapeNextIdx(hrs), nx = ni >= 0 ? VAPE_MS[ni] : null;
+    p.classList.remove('hidden');
+    p.innerHTML = '<div class="dash2-title-row"><div class="dash2-panel-title">🚭 Füstmentes</div><span class="bp-dash-n">' + (nx ? 'következő: ' + escapeHtml(nx[2]) : 'minden mérföldkő ✓') + '</span></div><div class="bp-dash-body"><div class="bp-dash-info"><div class="fast-dash-big">' + escapeHtml(D.short) + '</div><div>' + (nx ? escapeHtml(nx[1] + ' ' + nx[2] + ' · ' + vapeRelH(nx[0] - hrs) + ' múlva') : '') + '</div></div><button type="button" id="dash2-vape-open">Sóvárgok</button></div>';
+    document.getElementById('dash2-vape-open').addEventListener('click', function () { navigateToTab('leszokas'); setTimeout(vapeOpenBreath, 150); });
+  }
+  setInterval(function () { try { if (vapeData.start && document.body.classList.contains('dashboard-active')) vapeRenderDash(); } catch (e) {} }, 30000);
+
+
   // ============ EXPORT / IMPORT ============
   // PMS 2.0 BETA1: atlas_* storage is intentionally excluded from PMS backup; API secrets must never enter it.
   function buildBackupPayload(exportedAt){
     exportedAt=exportedAt||new Date().toISOString();
-    return { _meta: { app: 'PMS · Personal Management System', dataVersion: BACKUP_DATA_VERSION, exportedAt: exportedAt, build: APP_BUILD }, notes: notes, munkanapok: workdays, cetlik: stickies, jarmuvek: vehicles, bevasarlas: shoppingItems, rklapok: rklapok, kisokos: kisokosEntries, receptek: receptek, zsebkonyv: zsebkonyv, persely: perselyFilled, tervezo: tervezoPlans, szabadsag: szBalances, etrendNapok: etrendDays, etrendCel: etrendDailyGoal, etrendHetiCel: etrendWeekGoals, etrendSajatEtelek: etrendSavedFoods, etrendKedvencEtkezesek: etrendFavoriteMeals, dashboardTheme: dashboardTheme, edzesNapok: edzesNapok, edzesFelmerok: edzesFelmerok, edzesCel: { min: edzesGoalMin, max: edzesGoalMax }, edzesTervek: edzesTervek, edzesTervLog: edzesTervLog, edzestar: edzestar, projectPlanner: projectPlanner, timeBlocking: timeBlocking, yearGoals: yearGoals, kakeibo: kakeiboData, challenge: challenges, legenyseg: legenyseg, alpBefizetes: alpPayments, alpKiadas: alpExpenses, alpAdjustment: alpAdjustment, mtdTasks: mtdTasks, mtdLog: mtdLog, dashConfig: dashConfig, dashHideEmpty: dashHideEmpty, favorites: favorites, finTransactions: finTransactions, finRecurring: finRecurring, finLoans: finLoans, finSettings: finSettings, calWorkcalOverrides: calUserOverrides, calendarEvents: calendarEvents, deepWorkState: deepWorkState, deepWorkSessions: deepWorkSessions, deepWorkGoal: deepWorkGoal, deepWorkSound: deepWorkSound, dashQuickConfig: dashQuickConfig, schoolSubjects: schoolSubjects, sudokuState: sudokuState, sudokuArchive: sudokuArchive, malomState: malomState, englishState: englishState, vernyomas: bpSessions, bojt: fastData, userName: userName };
+    return { _meta: { app: 'PMS · Personal Management System', dataVersion: BACKUP_DATA_VERSION, exportedAt: exportedAt, build: APP_BUILD }, notes: notes, munkanapok: workdays, cetlik: stickies, jarmuvek: vehicles, bevasarlas: shoppingItems, rklapok: rklapok, kisokos: kisokosEntries, receptek: receptek, zsebkonyv: zsebkonyv, persely: perselyFilled, tervezo: tervezoPlans, szabadsag: szBalances, etrendNapok: etrendDays, etrendCel: etrendDailyGoal, etrendHetiCel: etrendWeekGoals, etrendSajatEtelek: etrendSavedFoods, etrendKedvencEtkezesek: etrendFavoriteMeals, dashboardTheme: dashboardTheme, edzesNapok: edzesNapok, edzesFelmerok: edzesFelmerok, edzesCel: { min: edzesGoalMin, max: edzesGoalMax }, edzesTervek: edzesTervek, edzesTervLog: edzesTervLog, edzestar: edzestar, projectPlanner: projectPlanner, timeBlocking: timeBlocking, yearGoals: yearGoals, kakeibo: kakeiboData, challenge: challenges, legenyseg: legenyseg, alpBefizetes: alpPayments, alpKiadas: alpExpenses, alpAdjustment: alpAdjustment, mtdTasks: mtdTasks, mtdLog: mtdLog, dashConfig: dashConfig, dashHideEmpty: dashHideEmpty, favorites: favorites, finTransactions: finTransactions, finRecurring: finRecurring, finLoans: finLoans, finSettings: finSettings, calWorkcalOverrides: calUserOverrides, calendarEvents: calendarEvents, deepWorkState: deepWorkState, deepWorkSessions: deepWorkSessions, deepWorkGoal: deepWorkGoal, deepWorkSound: deepWorkSound, dashQuickConfig: dashQuickConfig, schoolSubjects: schoolSubjects, sudokuState: sudokuState, sudokuArchive: sudokuArchive, malomState: malomState, englishState: englishState, vernyomas: bpSessions, bojt: fastData, leszokas: vapeData, userName: userName };
   }
   function exportJson() {
     var exportedAt = new Date().toISOString();
@@ -16159,6 +16359,7 @@ function renderDashboard() {
           challenges = incomingChallenges;
           if (Array.isArray(data.vernyomas)) { bpSessions = data.vernyomas.filter(function (x) { return x && x.id && Array.isArray(x.readings); }); saveBp(); }
           if (data.bojt && typeof data.bojt === 'object') { fastData = { active: data.bojt.active || null, history: Array.isArray(data.bojt.history) ? data.bojt.history : [] }; saveFast(); }
+          if (data.leszokas && typeof data.leszokas === 'object') { vapeData = { start: data.leszokas.start || null, attempts: Array.isArray(data.leszokas.attempts) ? data.leszokas.attempts : [], cravings: Array.isArray(data.leszokas.cravings) ? data.leszokas.cravings : [] }; saveVape(); }
           legenyseg = incomingLegenyseg;
           alpPayments = incomingAlpPayments;
           alpExpenses = incomingAlpExpenses;
@@ -16462,6 +16663,10 @@ function renderDashboard() {
       document.getElementById('btn-new-gk').addEventListener('click', openNewVehicle);
     });
 
+    safeWire('leszokas', function () {
+      document.getElementById('vape-breath-x').addEventListener('click', function () { vapeCloseBreath(false); });
+      document.getElementById('vape-breath-done').addEventListener('click', function () { vapeCloseBreath(false); });
+    });
     safeWire('vernyomas', function () {
       document.getElementById('bp-new-btn').addEventListener('click', bpOpenNew);
       document.querySelectorAll('[data-bp-new-close]').forEach(function (b) { b.addEventListener('click', bpCloseNew); });
