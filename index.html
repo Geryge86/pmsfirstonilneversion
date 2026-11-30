@@ -1548,6 +1548,48 @@ body.edzestar-view-open{overflow:hidden}
 .note-budget-summary{display:flex;gap:8px;flex-wrap:wrap}.note-budget-pill{background:#fff;border:1px solid #d7e2ec;border-radius:10px;padding:8px 10px;font-size:10px}.note-budget-pill b{font-size:12px;color:var(--kr-navy)}
 .note-reader-budget{margin:0 22px 18px;border:1px solid #d9e2ea;border-radius:14px;padding:12px;background:#fafbfd}.note-reader-budget.hidden{display:none}.note-reader-budget h3{margin:0 0 9px;font-size:13px}.note-reader-budget table{width:100%;border-collapse:collapse;font-size:10px}.note-reader-budget th,.note-reader-budget td{padding:7px 5px;border-bottom:1px solid #e4e9ee;text-align:left}.note-reader-budget th:nth-child(n+2),.note-reader-budget td:nth-child(n+2){text-align:right}.note-reader-budget-total{margin-top:9px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;font-size:10px}.note-reader-budget-total b{font-size:12px}
 @media(max-width:600px){.note-budget-row{grid-template-columns:minmax(0,1fr) 92px 36px}.note-budget-row .note-actual{grid-column:1/3}.note-reader-budget{margin:0 16px 16px}.notes-reader-actions{flex-wrap:wrap}}
+/* BETA7n18 · Naptár: egyforma napok, jeles napok, szabadság */
+#cal-grid{grid-auto-rows:64px}
+#cal-grid .cal-day{height:64px!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden;position:relative}
+@media(min-width:700px){#cal-grid{grid-auto-rows:84px}#cal-grid .cal-day{height:84px!important}}
+#cal-grid .cal-day.holiday .cal-day-num{color:#c0392b}
+#cal-grid .cal-day.holiday:not(.workday):not(.pi-day):not(.pn-day):not(.b-day):not(.sz-day){background:#fff2f1;border-color:#f3c2bd}
+#cal-grid .cal-day-mark{position:absolute;top:3px;right:4px;font-size:12px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+#cal-grid .cal-activity-icons{display:none}
+#cal-month-info{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+#cal-month-info:empty{display:none}
+.cal-info-title{font-size:12.5px;font-weight:900;color:var(--text);margin-bottom:6px}
+.cal-info-row{display:grid;grid-template-columns:38px 24px 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--border)}
+.cal-info-d{text-align:center;line-height:1.1}.cal-info-d b{display:block;font-size:15px;color:var(--text)}.cal-info-d small{font-size:9.5px;color:var(--muted);text-transform:uppercase}
+.cal-info-ic{font-size:18px}.cal-info-t b{display:block;font-size:13px;color:var(--text)}.cal-info-t small{font-size:11px;color:var(--muted);line-height:1.35}
+.cal-info-row.k-mksz .cal-info-t b,.cal-info-row.k-rest .cal-info-t b{color:#b3261e}.cal-info-row.k-police .cal-info-t b{color:#1f4a8f}
+.cal-yh-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cal-yh-btns button{border:1px solid var(--border);background:var(--white);color:var(--kr-navy);border-radius:12px;padding:11px 8px;font-size:12.5px;font-weight:850;cursor:pointer}
+#cal-change-add{background:var(--kr-navy);color:#fff;border-color:var(--kr-navy)}
+.cal-yh-status{font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:8px;color:var(--text)}
+.cal-yh-row{display:grid;grid-template-columns:86px 24px 1fr;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--border)}
+.cal-yh-d{font-size:13px;font-weight:850;color:var(--text)}.cal-yh-d small{display:block;font-size:10px;font-weight:600;color:var(--muted)}
+.cal-yh-ic{font-size:18px}.cal-yh-n b{display:block;font-size:13px;color:var(--text)}.cal-yh-n small{font-size:11px;color:var(--muted)}
+.cal-yh-row.k-mksz .cal-yh-n b,.cal-yh-row.k-rest .cal-yh-n b{color:#b3261e}.cal-yh-row.k-work .cal-yh-n b{color:#7a5200}.cal-yh-row.k-police .cal-yh-n b{color:#1f4a8f}
+.cal-yh-sec{font-size:12.5px;font-weight:900;color:var(--text);margin:14px 0 6px}
+.cal-yh-months{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.cal-yh-months div{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:5px;text-align:center}.cal-yh-months small{display:block;font-size:9.5px;color:var(--muted);font-weight:800}.cal-yh-months b{font-size:13.5px;color:var(--text)}
+.cal-yh-note{font-size:11px;line-height:1.45;color:var(--muted);margin-top:10px}
+.cal-leave{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:13px;margin:4px 0 12px;box-shadow:0 2px 8px rgba(16,36,62,.05)}
+.cal-leave-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.cal-leave-head small{font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#25897c}.cal-leave-head>div>b{display:block;font-size:18px;color:var(--text)}
+.cal-leave-big{text-align:right}.cal-leave-big b{font-size:30px;font-weight:900;color:#25897c;line-height:1}.cal-leave-big b.neg{color:#b3261e}.cal-leave-big span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.cal-leave-bar{height:8px;border-radius:999px;background:var(--bg);border:1px solid var(--border);overflow:hidden;margin:10px 0 5px}.cal-leave-bar i{display:block;height:100%;background:linear-gradient(90deg,#3cb3a3,#25897c);border-radius:999px;transition:width .25s}
+.cal-leave-sub{font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.cal-leave-rows{display:grid;gap:6px}
+.cal-leave-row{display:grid;grid-template-columns:1fr 74px 26px;gap:6px;align-items:center;font-size:13px;font-weight:800;color:var(--text)}
+.cal-leave-row.extra{grid-template-columns:1fr 74px 26px 28px}
+.cal-leave-row input{width:100%;box-sizing:border-box;padding:8px 9px!important;border-radius:9px!important;font-size:14px!important}
+.cal-leave-row input[type=number]{text-align:center;font-weight:850}
+.cal-leave-row em{font-style:normal;font-size:11px;color:var(--muted);font-weight:700}
+.cal-leave-x{border:0;background:var(--bg);color:var(--kr-bordo);border-radius:8px;height:30px;font-weight:900;cursor:pointer}
+.cal-leave-add{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.cal-leave-add button{border:1px dashed #3cb3a3;background:#effaf6;color:#1d6f64;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:850;cursor:pointer}
+.cal-leave-used{margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--text);display:grid;gap:3px}.cal-leave-used b{color:#25897c}.cal-leave-used .muted{color:var(--muted);font-size:11.5px;line-height:1.45}
 /* BETA7n17 · Ma: a frissítés-doboz nem lóg ki */
 #dash2-content-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr)!important}
 #dash2-content-grid>*{min-width:0}
@@ -3220,6 +3262,8 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
 <div id="cal-grid"></div>
         <div id="cal-legend"><span><i class="lg-work"></i>Munkanap</span><span><i class="lg-24"></i>24 órás</span><span><i class="lg-pi"></i>Pi</span><span><i class="lg-pn"></i>Pn</span><span><i class="lg-b"></i>B</span><span><i class="lg-sz"></i>Sz</span></div>
         <div id="cal-kpis"></div>
+        <div id="cal-month-info"></div>
+        <div class="cal-yh-btns"><button type="button" id="cal-yh-open">📋 Éves munkaszüneti napok</button><button type="button" id="cal-change-add">+ Év közbeni változás</button></div>
         <section id="cal-planner-month-panel" class="cal-planner-month-panel"><div class="cal-planner-month-head"><div><b>🗓️ Napi tervező</b><span>Időpontos bejegyzések és napi teendők ebben a hónapban.</span></div></div><div id="cal-planner-month-list"></div></section>
         <div id="cal-event-toolbar"><div class="cal-event-head"><b>📌 Események és emlékeztetők</b><span>Egyszeri vagy ismétlődő személyes határidők.</span></div><button type="button" id="cal-event-add" class="btn btn-primary btn-sm">+ Esemény</button></div>
         <div id="cal-event-month-list"></div>
@@ -3230,11 +3274,7 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
         </section>
         <div id="cal-summary"></div>
         <div id="cal-workcal-summary"></div>
-        <div id="cal-sz-balance-row">
-          <label for="cal-sz-balance-input">Szabadság <span id="cal-sz-balance-year">—</span>-ban összesen (nap)</label>
-          <input type="number" id="cal-sz-balance-input" min="0" inputmode="numeric" placeholder="pl. 20">
-          <div id="cal-sz-balance-remaining"></div>
-        </div>
+        <section id="cal-leave" class="cal-leave"></section>
         <div id="cal-settings-row">
           <label><input type="checkbox" id="cal-allow16-check"> 12–16 órás szolgálat engedélyezett (tömbösített rendszer)</label>
         </div>
@@ -4374,8 +4414,8 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
             </section>
 
             <section id="dash2-update-info" class="dash2-panel">
-              <div class="dash2-title-row"><div class="dash2-panel-title">ℹ️ Aktuális frissítés</div><span style="font-size:11px;font-weight:800;opacity:.7">BETA7n17</span></div>
-              <div style="margin-top:9px;font-size:13px;line-height:1.5"><b>📅 Naptár:</b> új dizájn, 24 órás szolgálat egy gombbal (08–08), 24/72 kitöltés a hónapra, 2027-es munkaidőkeret. <b>💰 Havi pénzügyek:</b> új, egyszerű bevétel/kiadás nyilvántartás havi és éves nézettel, PDF-fel. <b>🤖 ATLAS:</b> modern, buborékos chat.</div>
+              <div class="dash2-title-row"><div class="dash2-panel-title">ℹ️ Aktuális frissítés</div><span style="font-size:11px;font-weight:800;opacity:.7">BETA7n18</span></div>
+              <div style="margin-top:9px;font-size:13px;line-height:1.5"><b>📅 Naptár:</b> egyforma méretű napok, jeles napok és ünnepek jelölése, napéjegyenlőség/napforduló, óraátállítás, éves munkaszüneti napok, év közbeni változások. A Rendőrség napja munkanapon kikerül a havi keretből. <b>🏖️ Szabadság-nyilvántartó</b> pótszabadságokkal (Rsz, FK), élő levonással.</div>
             </section>
 
             <section id="dash2-status-zone">
@@ -4745,6 +4785,16 @@ body.dashboard-light .dash2-daily-box-title,body.dashboard-light .dash2-focus-to
       <button type="button" class="btn btn-ghost" data-fin2-close>Mégse</button>
       <button type="button" id="fin2-s-save" class="btn btn-primary">Mentés</button>
     </div>
+  </div>
+</div>
+
+<!-- BETA7n18 · Éves munkaszüneti napok -->
+<div id="cal-yh-sheet" class="gk-sheet hidden" aria-hidden="true">
+  <div class="gk-sheet-backdrop" data-cal-yh-close></div>
+  <div class="gk-sheet-card">
+    <div class="gk-sheet-head"><h3 id="cal-yh-title">📋 Munkaszüneti napok</h3><button type="button" class="gk-sheet-x" data-cal-yh-close aria-label="Bezárás">✕</button></div>
+    <div class="gk-sheet-body" id="cal-yh-body"></div>
+    <div class="gk-sheet-actions"><button type="button" class="btn btn-ghost" data-cal-yh-close>Bezárás</button><button type="button" class="btn btn-primary" id="cal-yh-change">+ Év közbeni változás</button></div>
   </div>
 </div>
 
@@ -7121,7 +7171,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       else if (m.type === 'extraRest' && extraRestDays.indexOf(m.date) === -1) extraRestDays.push(m.date);
       else if (m.type === 'extraWork' && extraWorkDays.indexOf(m.date) === -1) extraWorkDays.push(m.date);
     });
-    return { status: status, holidays: holidays, extraRestDays: extraRestDays, extraWorkDays: extraWorkDays, source: builtin ? builtin.source : null, updatedAt: builtin ? builtin.updatedAt : null };
+    /* BETA7n18 · Rendőrség napja (ápr. 24.): ha munkanapra esik, nem számít a havi munkaidőkeretbe. */
+    var policeDays = [], pk = year + '-04-24', pdw = new Date(year, 3, 24).getDay();
+    if (pdw >= 1 && pdw <= 5 && holidays.indexOf(pk) === -1 && extraRestDays.indexOf(pk) === -1) policeDays.push(pk);
+    return { status: status, holidays: holidays, extraRestDays: extraRestDays, extraWorkDays: extraWorkDays, policeDays: policeDays, source: builtin ? builtin.source : null, updatedAt: builtin ? builtin.updatedAt : null };
   }
   function calcMonthOfficialHours(cal, year, month) {
     var daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -7133,6 +7186,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       var isWeekday = dow >= 1 && dow <= 5;
       if (cal.extraWorkDays.indexOf(key) !== -1) workDays++;
       else if (cal.extraRestDays.indexOf(key) !== -1 || cal.holidays.indexOf(key) !== -1) { /* 0 óra */ }
+      else if (cal.policeDays && cal.policeDays.indexOf(key) !== -1) { /* Rendőrség napja – 0 óra */ }
       else if (isWeekday) workDays++;
     }
     return { days: workDays, hours: workDays * 8 };
@@ -7504,6 +7558,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     calDaySummaryKey=key;
     var d=new Date(key+'T12:00:00'),data=calendarPmsDayData(key),parts=[];
     document.getElementById('cal-day-summary-title').textContent=d.toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+    var spc=(calSpecialDays(d.getFullYear())[key]||[]); if(spc.length) parts.push(calDaySummarySection('📌','Jeles nap',spc.map(function(x){return {title:x.icon+' '+x.name,meta:x.detail};})));
     parts.push(calDaySummarySection('🗓️','Szolgálat',data.service));
     parts.push(calDaySummarySection('📅','Naptár események',data.events));
     parts.push(calDaySummarySection('🏋️','Edzés',data.workout));
@@ -7554,6 +7609,137 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       balance += calcCalendarMonthWorkBalance(year, m).diff;
     }
     return balance;
+  }
+
+  /* ===== BETA7n18 · Ünnepek, Rendőrség napja, napéjegyenlőség/napforduló, óraátállítás ===== */
+  function calSeasonDates(year) {
+    var Y = (year - 2000) / 1000;
+    var J = [2451623.80984 + 365242.37404 * Y + 0.05169 * Y * Y - 0.00411 * Y * Y * Y - 0.00057 * Math.pow(Y, 4),
+      2451716.56767 + 365241.62603 * Y + 0.00325 * Y * Y + 0.00888 * Math.pow(Y, 3) - 0.00030 * Math.pow(Y, 4),
+      2451810.21715 + 365242.01767 * Y - 0.11575 * Y * Y + 0.00337 * Math.pow(Y, 3) + 0.00078 * Math.pow(Y, 4),
+      2451900.05952 + 365242.74049 * Y - 0.06223 * Y * Y - 0.00823 * Math.pow(Y, 3) + 0.00032 * Math.pow(Y, 4)];
+    var A = [485, 203, 199, 182, 156, 136, 77, 74, 70, 58, 52, 50, 45, 44, 29, 18, 17, 16, 14, 12, 12, 12, 9, 8];
+    var B = [324.96, 337.23, 342.08, 27.85, 73.14, 171.52, 222.54, 296.72, 243.58, 119.81, 297.17, 21.02, 247.54, 325.15, 60.93, 155.12, 288.79, 198.04, 199.76, 95.39, 287.11, 320.81, 227.73, 15.45];
+    var C = [1934.136, 32964.467, 20.186, 445267.112, 45036.886, 22518.443, 65928.934, 3034.906, 9037.513, 33718.147, 150.678, 2281.226, 29929.562, 31555.956, 4443.417, 67555.328, 4562.452, 62894.029, 31436.921, 14577.848, 31931.756, 34777.259, 1222.114, 16859.074];
+    return J.map(function (j0) {
+      var T = (j0 - 2451545) / 36525, W = (35999.373 * T - 2.47) * Math.PI / 180, dl = 1 + 0.0334 * Math.cos(W) + 0.0007 * Math.cos(2 * W), S = 0;
+      for (var i = 0; i < 24; i++) S += A[i] * Math.cos((B[i] + C[i] * T) * Math.PI / 180);
+      return new Date((j0 + 0.00001 * S / dl - 2440587.5) * 86400000 - 69000);
+    });
+  }
+  function calLastSunday(year, month) { var d = new Date(year, month + 1, 0); d.setDate(d.getDate() - d.getDay()); return d; }
+  function calKeyOf(d) { return ymdKey(d.getFullYear(), d.getMonth(), d.getDate()); }
+  var CAL_SPECIAL_CACHE = {};
+  /* kind: mksz (munkaszüneti nap), rest (áthelyezett pihenőnap), work (ledolgozós nap), police, astro, dst, note (jeles nap) */
+  function calSpecialDays(year) {
+    var wc = getWorkCalendarForYear(year), sig = year + '|' + JSON.stringify(calUserOverrides[year] || []);
+    if (CAL_SPECIAL_CACHE[year] && CAL_SPECIAL_CACHE[year].sig === sig) return CAL_SPECIAL_CACHE[year].map;
+    var map = {};
+    function add(key, o) { (map[key] = map[key] || []).push(o); }
+    var e = computeEasterSunday(year);
+    function off(n) { var r = new Date(e); r.setDate(r.getDate() + n); return calKeyOf(r); }
+    [[year + '-01-01', '🎆', 'Újév'], [year + '-03-15', '🇭🇺', 'Nemzeti ünnep (1848)'], [off(-2), '✝️', 'Nagypéntek'], [off(0), '🐣', 'Húsvétvasárnap'], [off(1), '🐣', 'Húsvéthétfő'],
+      [year + '-05-01', '🛠️', 'A munka ünnepe'], [off(49), '🕊️', 'Pünkösdvasárnap'], [off(50), '🕊️', 'Pünkösdhétfő'], [year + '-08-20', '🇭🇺', 'Államalapítás ünnepe'],
+      [year + '-10-23', '🇭🇺', 'Nemzeti ünnep (1956)'], [year + '-11-01', '🕯️', 'Mindenszentek'], [year + '-12-25', '🎄', 'Karácsony'], [year + '-12-26', '🎄', 'Karácsony másnapja']
+    ].forEach(function (h) { add(h[0], { kind: 'mksz', icon: h[1], name: h[2], detail: 'Munkaszüneti nap' }); });
+    wc.extraRestDays.forEach(function (k) { add(k, { kind: 'rest', icon: '🛌', name: 'Áthelyezett pihenőnap', detail: 'Nem munkanap' }); });
+    wc.extraWorkDays.forEach(function (k) { add(k, { kind: 'work', icon: '🧰', name: 'Ledolgozós munkanap', detail: 'Munkanapnak számít' }); });
+    (calUserOverrides[year] || []).forEach(function (m) { if (m.type === 'holiday' && m.name) add(m.date, { kind: 'mksz', icon: '📌', name: m.name, detail: 'Kézi bejegyzés' + (m.note ? ' · ' + m.note : '') }); });
+    var pk = year + '-04-24', pd = new Date(year, 3, 24).getDay(), pWork = pd >= 1 && pd <= 5 && wc.holidays.indexOf(pk) === -1 && wc.extraRestDays.indexOf(pk) === -1;
+    add(pk, { kind: 'police', icon: '👮', name: 'Rendőrség napja', detail: pWork ? 'Munkanapra esik: nem számít a havi munkaidőkeretbe (−8 óra)' : 'Hétvégére/ünnepre esik' });
+    var mom = new Date(year, 4, 1); mom.setDate(1 + (7 - mom.getDay()) % 7);
+    [[year + '-02-14', '💝', 'Valentin-nap'], [calKeyOf(mom), '💐', 'Anyák napja'], [year + '-11-02', '🕯️', 'Halottak napja'], [year + '-12-06', '🎅', 'Mikulás'], [year + '-12-24', '🎄', 'Szenteste'], [year + '-12-31', '🥂', 'Szilveszter']
+    ].forEach(function (h) { add(h[0], { kind: 'note', icon: h[1], name: h[2], detail: 'Jeles nap' }); });
+    var S = calSeasonDates(year), sn = [['🌱', 'Tavaszi napéjegyenlőség', 'A nappal és az éjszaka egyforma hosszú, innen hosszabbak a nappalok.'], ['☀️', 'Nyári napforduló', 'Az év leghosszabb nappala.'], ['🍂', 'Őszi napéjegyenlőség', 'A nappal és az éjszaka egyforma hosszú, innen rövidülnek a nappalok.'], ['❄️', 'Téli napforduló', 'Az év legrövidebb nappala, innen nőnek a nappalok.']];
+    S.forEach(function (d, i) { add(calKeyOf(d), { kind: 'astro', icon: sn[i][0], name: sn[i][1], detail: pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' · ' + sn[i][2] }); });
+    add(calKeyOf(calLastSunday(year, 2)), { kind: 'dst', icon: '⏩', name: 'Óraátállítás (nyári időszámítás)', detail: 'Hajnali 2:00 → 3:00, egy órával kevesebbet alszunk.' });
+    add(calKeyOf(calLastSunday(year, 9)), { kind: 'dst', icon: '⏪', name: 'Óraátállítás (téli időszámítás)', detail: 'Hajnali 3:00 → 2:00, egy órával többet alszunk.' });
+    CAL_SPECIAL_CACHE[year] = { sig: sig, map: map };
+    return map;
+  }
+  function calMarkSpecialCells(year, month) {
+    var map = calSpecialDays(year), prefix = year + '-' + pad2(month + 1) + '-';
+    Object.keys(map).forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      var cell = document.querySelector('#cal-grid .cal-day[data-key="' + k + '"]'); if (!cell) return;
+      var list = map[k], top = list.find(function (x) { return x.kind === 'mksz' || x.kind === 'rest'; }) || list.find(function (x) { return x.kind === 'police'; }) || list[0];
+      if (list.some(function (x) { return x.kind === 'mksz' || x.kind === 'rest'; })) cell.classList.add('holiday');
+      var b = document.createElement('span'); b.className = 'cal-day-mark'; b.textContent = top.icon; cell.appendChild(b);
+      cell.title = list.map(function (x) { return x.name; }).join(' · ');
+    });
+  }
+  function calRenderMonthInfo(year, month) {
+    var box = document.getElementById('cal-month-info'); if (!box) return;
+    var map = calSpecialDays(year), prefix = year + '-' + pad2(month + 1) + '-', keys = Object.keys(map).filter(function (k) { return k.indexOf(prefix) === 0; }).sort();
+    if (!keys.length) { box.innerHTML = ''; return; }
+    var h = '<div class="cal-info-title">📌 Ebben a hónapban</div>';
+    keys.forEach(function (k) {
+      var d = new Date(k + 'T12:00:00');
+      map[k].forEach(function (x) { h += '<div class="cal-info-row k-' + x.kind + '"><span class="cal-info-d"><b>' + d.getDate() + '.</b><small>' + HU_DAYS_FULL[d.getDay()].slice(0, 3) + '</small></span><span class="cal-info-ic">' + x.icon + '</span><span class="cal-info-t"><b>' + escapeHtml(x.name) + '</b><small>' + escapeHtml(x.detail || '') + '</small></span></div>'; });
+    });
+    box.innerHTML = h;
+  }
+  /* ----- Éves munkaszüneti napok áttekintő ----- */
+  function calOpenYearHolidays() {
+    var y = viewYear, map = calSpecialDays(y), wc = getWorkCalendarForYear(y), rows = '', tot = 0, mh = '';
+    Object.keys(map).sort().forEach(function (k) {
+      map[k].forEach(function (x) {
+        if (x.kind !== 'mksz' && x.kind !== 'rest' && x.kind !== 'work' && x.kind !== 'police') return;
+        var d = new Date(k + 'T12:00:00'), dow = d.getDay(), wk = dow >= 1 && dow <= 5;
+        var eff = x.kind === 'work' ? 'munkanap' : x.kind === 'police' ? (x.detail.indexOf('−8') >= 0 ? 'keretből kivéve' : 'hétvége') : (wk ? 'pihenőnap (hétköznap)' : 'hétvégére esik');
+        rows += '<div class="cal-yh-row k-' + x.kind + '"><span class="cal-yh-d">' + escapeHtml(HU_MONTHS_SHORT[d.getMonth()].toLowerCase() + ' ' + d.getDate() + '.') + '<small>' + HU_DAYS_FULL[dow] + '</small></span><span class="cal-yh-ic">' + x.icon + '</span><span class="cal-yh-n"><b>' + escapeHtml(x.name) + '</b><small>' + escapeHtml(eff) + '</small></span></div>';
+      });
+    });
+    for (var m = 0; m < 12; m++) { var o = calcMonthOfficialHours(wc, y, m); tot += o.hours; mh += '<div><small>' + HU_MONTHS_SHORT[m].replace('.', '') + '</small><b>' + o.hours + '</b></div>'; }
+    document.getElementById('cal-yh-title').textContent = '📋 Munkaszüneti napok · ' + y;
+    document.getElementById('cal-yh-body').innerHTML = '<div class="cal-yh-status">' + (wc.status === 'official' ? '✅ Hivatalos munkanaptár' : wc.status === 'preliminary' ? '🟡 Előzetes munkanaptár – az áthelyezésekről szóló rendelet még nem jelent meg' : '⚠️ A munkanaptár még nincs frissítve') + '</div>' + rows
+      + '<div class="cal-yh-sec">Havi munkaidőkeret (óra) · összesen ' + tot + ' óra</div><div class="cal-yh-months">' + mh + '</div>'
+      + '<div class="cal-yh-note">A Rendőrség napja (április 24.), ha munkanapra esik, nem számít bele a havi keretbe. Év közbeni változást (új áthelyezett nap, rendkívüli pihenőnap) a lenti gombbal tudsz felvenni.</div>';
+    var sh = document.getElementById('cal-yh-sheet'); sh.classList.remove('hidden'); sh.setAttribute('aria-hidden', 'false');
+  }
+  function calCloseYearHolidays() { var sh = document.getElementById('cal-yh-sheet'); sh.classList.add('hidden'); sh.setAttribute('aria-hidden', 'true'); }
+  /* ----- Szabadság-nyilvántartó ----- */
+  function szGet(year) {
+    var v = szBalances[year];
+    if (v === undefined || v === null || v === '') return { base: null, extras: [] };
+    if (typeof v === 'number') return { base: v, extras: [] };
+    return { base: (v.base === null || v.base === undefined || v.base === '') ? null : Number(v.base), extras: Array.isArray(v.extras) ? v.extras : [] };
+  }
+  function szSet(year, o) {
+    if ((o.base === null || isNaN(o.base)) && !o.extras.length) delete szBalances[year];
+    else szBalances[year] = { base: o.base, extras: o.extras };
+    saveSzBalances();
+  }
+  function szTotal(o) { return (o.base || 0) + o.extras.reduce(function (a, x) { return a + (Number(x.days) || 0); }, 0); }
+  function szUsedKeys(year) { var p = String(year) + '-'; return Object.keys(workdays).filter(function (k) { if (k.indexOf(p) !== 0) return false; var e = dayEntry(k); return e && e.type === 'sz'; }).sort(); }
+  function calRenderLeave() {
+    var box = document.getElementById('cal-leave'); if (!box) return;
+    var y = viewYear, o = szGet(y);
+    var h = '<div class="cal-leave-head"><div><small>🏖️ SZABADSÁG</small><b>' + y + '</b></div><div id="cal-leave-big" class="cal-leave-big"></div></div><div class="cal-leave-bar"><i id="cal-leave-bari"></i></div><div id="cal-leave-sub" class="cal-leave-sub"></div>';
+    h += '<div class="cal-leave-rows"><div class="cal-leave-row"><span>Alapszabadság</span><input type="number" min="0" inputmode="numeric" id="cal-leave-base" placeholder="pl. 25" value="' + (o.base === null ? '' : o.base) + '"><em>nap</em></div>';
+    o.extras.forEach(function (x) { h += '<div class="cal-leave-row extra" data-leave-id="' + x.id + '"><input type="text" class="cal-leave-name" maxlength="40" value="' + escapeHtml(x.name || '') + '" placeholder="megnevezés"><input type="number" min="0" inputmode="numeric" class="cal-leave-days" value="' + (x.days === '' || x.days === undefined ? '' : x.days) + '" placeholder="0"><em>nap</em><button type="button" class="cal-leave-x" aria-label="Törlés">✕</button></div>'; });
+    h += '</div><div class="cal-leave-add"><span>+ Pótszabadság:</span><button type="button" data-leave-add="Rsz – rendkívüli szabadság">Rsz – rendkívüli</button><button type="button" data-leave-add="FK – kiváló fizikai">FK – kiváló fizikai</button><button type="button" data-leave-add="">Egyéb</button></div>';
+    h += '<div id="cal-leave-used" class="cal-leave-used"></div>';
+    box.innerHTML = h;
+    calLeaveUpdateTotals();
+    function collect() {
+      var b = document.getElementById('cal-leave-base').value, ex = [];
+      box.querySelectorAll('.cal-leave-row.extra').forEach(function (r) { ex.push({ id: r.getAttribute('data-leave-id'), name: r.querySelector('.cal-leave-name').value, days: r.querySelector('.cal-leave-days').value === '' ? '' : Number(r.querySelector('.cal-leave-days').value) }); });
+      szSet(y, { base: b === '' ? null : Number(b), extras: ex }); calLeaveUpdateTotals();
+    }
+    box.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', collect); });
+    box.querySelectorAll('.cal-leave-x').forEach(function (b) { b.addEventListener('click', function () { b.closest('.cal-leave-row').remove(); collect(); }); });
+    box.querySelectorAll('[data-leave-add]').forEach(function (b) { b.addEventListener('click', function () { var o2 = szGet(y); o2.extras.push({ id: uid('szx'), name: b.getAttribute('data-leave-add'), days: '' }); szSet(y, o2); calRenderLeave(); var rows = box.querySelectorAll('.cal-leave-row.extra .cal-leave-days'); if (rows.length) rows[rows.length - 1].focus(); }); });
+  }
+  function calLeaveUpdateTotals() {
+    var y = viewYear, o = szGet(y), tot = szTotal(o), used = szUsedKeys(y), left = tot - used.length, has = o.base !== null || o.extras.length;
+    var big = document.getElementById('cal-leave-big'); if (!big) return;
+    big.innerHTML = has ? '<b class="' + (left < 0 ? 'neg' : '') + '">' + left + '</b><span>/ ' + tot + ' nap maradt</span>' : '<span>Add meg az éves keretet</span>';
+    document.getElementById('cal-leave-bari').style.width = (has && tot ? Math.min(100, used.length / tot * 100) : 0).toFixed(0) + '%';
+    document.getElementById('cal-leave-sub').textContent = 'Kivéve: ' + used.length + ' nap (' + used.length * SZ_FIXED_HOURS + ' óra, napi 8 órával elszámolva)' + (left < 0 && has ? ' · ⚠ túllépted a keretet' : '');
+    var byM = {};
+    used.forEach(function (k) { var m = +k.slice(5, 7) - 1; (byM[m] = byM[m] || []).push(+k.slice(8, 10)); });
+    document.getElementById('cal-leave-used').innerHTML = used.length ? Object.keys(byM).map(function (m) { return '<div><b>' + HU_MONTHS_SHORT[m] + '</b> ' + byM[m].join('., ') + '.</div>'; }).join('') : '<div class="muted">Még nincs kivett szabadság. Egy napot az „Sz” típussal jelölj a naptárban – a keretből azonnal levonódik.</div>';
   }
 
   function renderCalendar() {
@@ -7620,6 +7806,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     renderCalendarEventLayer();
     renderCalendarPmsIcons();
     renderCalendarWorkoutPerformance();
+    try { calMarkSpecialCells(viewYear, viewMonth); calRenderMonthInfo(viewYear, viewMonth); calRenderLeave(); } catch (e) {}
     var altView=document.getElementById('cal-alt-view'),monthGrid=document.getElementById('cal-grid');
     document.querySelectorAll('[data-cal-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-cal-view')===calendarViewMode);});
     var wdh=document.getElementById('cal-weekdays'); if(wdh) wdh.classList.toggle('hidden',calendarViewMode!=='month');
@@ -7716,17 +7903,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       checksWrap.appendChild(row);
     });
 
-    document.getElementById('cal-sz-balance-year').textContent = viewYear;
-    var enteredBalance = szBalances[viewYear];
-    document.getElementById('cal-sz-balance-input').value = (enteredBalance || enteredBalance === 0) ? enteredBalance : '';
-    var usedThisYear = szUsedInYear(viewYear);
-    var remainingEl = document.getElementById('cal-sz-balance-remaining');
-    if (enteredBalance || enteredBalance === 0) {
-      var remaining = enteredBalance - usedThisYear;
-      remainingEl.textContent = 'Hátralévő szabadság ' + viewYear + '-ban: ' + remaining + ' nap (' + usedThisYear + ' nap már kivéve)';
-    } else {
-      remainingEl.textContent = usedThisYear ? (usedThisYear + ' nap Sz már kivéve ' + viewYear + '-ban — add meg az évi keretet a hátralévő naphoz.') : '';
-    }
   }
   /* BETA7n17 · Naptár KPI-sáv */
   function calRenderKpis(official, planned, diff, rolling, workCal) {
@@ -15867,13 +16043,10 @@ function renderDashboard() {
         saveCalAllow16();
         renderCalendar();
       });
-      document.getElementById('cal-sz-balance-input').addEventListener('input', function (e) {
-        var val = e.target.value;
-        if (val === '') { delete szBalances[viewYear]; }
-        else { var n = parseInt(val, 10); if (!isNaN(n) && n >= 0) szBalances[viewYear] = n; }
-        saveSzBalances();
-        renderCalendar();
-      });
+      document.getElementById('cal-yh-open').addEventListener('click', calOpenYearHolidays);
+      document.getElementById('cal-change-add').addEventListener('click', function () { openCalWorkcalModal(); setTimeout(function () { var d = document.getElementById('cal-workcal-new-date'); if (d) { d.scrollIntoView({ block: 'center' }); d.focus(); } }, 150); });
+      document.querySelectorAll('[data-cal-yh-close]').forEach(function (b) { b.addEventListener('click', calCloseYearHolidays); });
+      document.getElementById('cal-yh-change').addEventListener('click', function () { calCloseYearHolidays(); openCalWorkcalModal(); setTimeout(function () { var d = document.getElementById('cal-workcal-new-date'); if (d) { d.scrollIntoView({ block: 'center' }); d.focus(); } }, 150); });
       document.getElementById('cal-workcal-btn-close').addEventListener('click', closeCalWorkcalModal);
       document.getElementById('cal-workcal-new-btn').addEventListener('click', addCalWorkcalManual);
       document.querySelectorAll('#cal-workcal-new-type-row .caleditor-type-btn').forEach(function (b) {
